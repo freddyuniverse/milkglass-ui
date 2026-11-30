@@ -1,0 +1,32 @@
+@import "@fontsource-variable/inter";
+@import "./tokens.css";
+
+.mg-root, .mg-root * { box-sizing: border-box; }
+.mg-root {
+  font-family: var(--mg-font-sans);
+  font-size: var(--mg-font-size-body);
+  line-height: var(--mg-line-height-body);
+  color: var(--mg-text-primary);
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+:where(.mg-root) :where(button) { font: inherit; color: inherit; }
+.mg-root :focus { outline: none; }
+.mg-num { font-variant-numeric: tabular-nums; }
+
+/* shared interaction primitives */
+.mg-raised {
+  background: var(--mg-surface-raised);
+  box-shadow: var(--mg-shadow-raised);
+  transition: transform var(--mg-duration-base) var(--mg-ease-spring), box-shadow var(--mg-duration-base) var(--mg-ease-soft), background var(--mg-duration-fast) var(--mg-ease-soft), color var(--mg-duration-fast);
+}
+@media (hover: hover) { .mg-raised:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--mg-shadow-raised-lg); } }
+.mg-raised:not(:disabled):active { transform: scale(var(--mg-press-scale)); box-shadow: var(--mg-shadow-pressed); transition-duration: var(--mg-duration-instant); transition-timing-function: var(--mg-ease-press); }
+.mg-recessed { background: var(--mg-surface-recessed); box-shadow: var(--mg-shadow-recessed); }
+.mg-focusable:focus-visible { box-shadow: var(--mg-shadow-focus-ring), var(--mg-shadow-raised); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-root *, .mg-root *::before, .mg-root *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
