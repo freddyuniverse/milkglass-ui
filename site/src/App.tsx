@@ -53,7 +53,7 @@ export default function App() {
             <div className={s.heroStage}>
               <HeroTray size="clamp(7.4px, 2.1vw, 17px)" items={[{ kind: 'photo', src: photo('yosemite', '_sq'), alt: 'Yosemite Valley' }, { kind: 'note', text: "I had an incredible time at Yosemite. The waterfalls were absolutely breathtaking, and I can't wait to go back and hike Half Dome with everyone." }, { kind: 'photo', src: photo('forest', '_sq'), alt: 'Forest road' }]} />
             </div>
-            <div className={s.heroMeta}><span><strong>46</strong>components</span><span><strong>{icons3D.length}</strong>3D icons</span><span><strong>{iconNames.length}</strong>line icons</span><span><strong>2</strong>themes</span></div>
+            <div className={s.heroMeta}><span><strong>53</strong>components</span><span><strong>{icons3D.length}</strong>3D icons</span><span><strong>{iconNames.length}</strong>line icons</span><span><strong>2</strong>themes</span></div>
           </section>
 
           {sections.map(x => <section key={x.id} id={x.id} className={s.section}>
